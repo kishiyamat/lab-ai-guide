@@ -1,0 +1,38 @@
+[project]
+name = "lab-ai-tutorial"
+version = "0.1.0"
+description = "Materials and examples for lab-ai-tutorial"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+  "httpx>=0.27",
+  "python-dotenv>=1.0",
+
+  # Chapter 4 (Streamlit)
+  "streamlit>=1.36",
+
+  # Chapter 6 (data analysis / ML)
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+# Chapter 7 (NLP) - optional because some environments may need extra system deps.
+nlp = [
+  "beautifulsoup4>=4.12",
+  "regex>=2024.0",
+  "gensim>=4.3",
+  "spacy>=3.7",
+  "transformers>=4.41",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.uv]
+# Keep the default virtualenv directory used throughout the tutorial.
+managed = true
